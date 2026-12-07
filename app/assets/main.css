@@ -670,6 +670,19 @@ cursor: pointer
     color: white
 }
 
+.footer-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 16px
+}
+
+.footer-actions .share-btn {
+    white-space: nowrap
+}
+
 .toast {
     position: fixed;
     z-index: 300;
@@ -688,6 +701,17 @@ cursor: pointer
 }
 
 @media(max-width:767px) {
+    .footer-actions {
+        gap: 10px
+    }
+
+    .footer-actions .share-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 12px 8px;
+        font-size: .75rem
+    }
+
     .container {
         width: min(calc(100% - 28px), 1120px)
     }

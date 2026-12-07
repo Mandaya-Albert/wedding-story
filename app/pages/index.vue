@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref, computed } from 'vue'
-import { MapPin, CalendarDays, Clock3, Copy, Music, Share2, Send, X, ChevronLeft, ChevronRight } from '@lucide/vue'
+import { MapPin, CalendarDays, Clock3, Copy, Music, Share2, Send, X, ChevronLeft, ChevronRight, Camera } from '@lucide/vue'
 import WishSection from '~/component/wishes/WishSection.vue'
 
 const route = useRoute()
@@ -213,6 +213,10 @@ function handleTouchEnd(event:TouchEvent){
       </div>
     </section>
 
-    <footer class="footer"><p class="script" style="font-size:2.2rem">Tius & Hania</p><p>Merupakan kehormatan dan kebahagiaan bagi kami.</p><button class="share-btn" @click="shareInvitation"><Share2 :size="16"/>Bagikan Undangan</button></footer>
+    <footer class="footer"><p class="script" style="font-size:2.2rem">Tius & Hania</p><p>Merupakan kehormatan dan kebahagiaan bagi kami.</p>
+      <div class="footer-actions">
+        <button class="share-btn" @click="shareInvitation"><Share2 :size="16"/>Bagikan Undangan</button><NuxtLink to="/photo-booth" class="share-btn"><Camera :size="16"/>Buka Photo Booth</NuxtLink>
+      </div>
+    </footer>
   </main>
 </template>
