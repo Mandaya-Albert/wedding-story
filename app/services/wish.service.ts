@@ -3,7 +3,6 @@ import {
   addDoc,
   query,
   orderBy,
-  limit,
   onSnapshot,
   serverTimestamp,
   type Firestore
@@ -59,8 +58,7 @@ export const wishService = {
   ) {
     const wishesQuery = query(
       collection(db, COLLECTION_NAME),
-      orderBy('createdAt', 'desc'),
-      limit(20)
+      orderBy('createdAt', 'desc')
     )
 
     return onSnapshot(

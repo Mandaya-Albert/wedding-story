@@ -600,6 +600,12 @@ cursor: pointer
     color: white
 }
 
+.pagination button:disabled {
+    cursor: default;
+    border: 0;
+    background: transparent
+}
+
 .music-player {
     position: fixed;
     z-index: 80;

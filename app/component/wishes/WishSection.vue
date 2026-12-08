@@ -23,15 +23,35 @@ const currentPage = ref(1)
 const pageSize = 10
 
 const totalPages = computed(() => Math.max(1, Math.ceil(wishes.value.length / pageSize)))
-const pagedWishes = computed(() => wishes.value.slice((currentPage.value - 1) * pageSize, currentPage.value * pageSize))
-const pageNumbers = computed(() => {
+
+const pagedWishes = computed(() => {
+  const start = (currentPage.value - 1) * pageSize
+  return wishes.value.slice(start, start + pageSize)
+})
+
+const pageNumbers = computed<(number | 'ellipsis')[]>(() => {
   const total = totalPages.value
   const current = currentPage.value
-  if (total <= 5) return Array.from({ length: total }, (_, index) => index + 1)
-  if (current <= 3) return [1, 2, 3, 4, 'ellipsis', total]
-  if (current >= total - 2) return [1, 'ellipsis', total - 3, total - 2, total - 1, total]
-  return [1, 'ellipsis', current - 1, current, current + 1, 'ellipsis', total]
+
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, index) => index + 1)
+  }
+
+  if (current <= 3) {
+    return [...Array.from({ length: current + 2 }, (_, index) => index + 1), 'ellipsis', total]
+  }
+
+  if (current >= total - 3) {
+    return [1, 'ellipsis', ...Array.from({ length: total - (current - 2) + 1 }, (_, index) => current - 2 + index)]
+  }
+
+  return [1, 'ellipsis', current - 2, current - 1, current, current + 1, current + 2, 'ellipsis', total]
 })
+
+const changePage = (page: number) => {
+  if (page < 1 || page > totalPages.value) return
+  currentPage.value = page
+}
 
 onMounted(() => {
   const { $firestore } = useNuxtApp()
@@ -41,7 +61,9 @@ onMounted(() => {
     (data) => {
       wishes.value = data
       loading.value = false
-      if (currentPage.value > totalPages.value) currentPage.value = totalPages.value
+      if (currentPage.value > totalPages.value) {
+        currentPage.value = totalPages.value
+      }
     },
     (error) => {
       console.error(error)
@@ -132,13 +154,15 @@ const formatDate = (date: Date | null) => {
         <time>{{ formatDate(wish.createdAt) }}</time>
       </div>
 
-      <nav v-if="wishes.length > 0" class="pagination">
+      <nav v-if="wishes.length > 0" class="pagination" aria-label="Navigasi ucapan">
         <button
           v-for="page in pageNumbers"
-          :key="String(page) + currentPage"
+          :key="String(page)"
+          type="button"
           :class="{ active: page === currentPage }"
           :disabled="page === 'ellipsis'"
-          @click="typeof page === 'number' && (currentPage = page)"
+          :aria-current="page === currentPage ? 'page' : undefined"
+          @click="typeof page === 'number' && changePage(page)"
         >
           {{ page === 'ellipsis' ? '...' : page }}
         </button>
